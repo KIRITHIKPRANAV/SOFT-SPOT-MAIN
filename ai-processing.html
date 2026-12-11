@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Processing | SOFT SPOT</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #FAFBF8;
+            color: #303B35;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navbar */
+
+        nav {
+            display: flex;
+            align-items: center;
+            padding: 15px 7%;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        .logo h2 {
+            color: #527565;
+            letter-spacing: 2px;
+            font-size: 24px;
+        }
+
+        /* Main Container */
+
+        .container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .processing-card {
+            background: white;
+            width: 100%;
+            max-width: 600px;
+            padding: 45px 35px;
+            border-radius: 22px;
+            text-align: center;
+            border: 1px solid #E1EAE3;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.04);
+        }
+
+        .tag {
+            color: #789889;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+
+        /* Animated Circle */
+
+        .loader {
+            width: 110px;
+            height: 110px;
+            border: 7px solid #E8F1EA;
+            border-top: 7px solid #527565;
+            border-right: 7px solid #A8C3B0;
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            animation: spin 1.5s linear infinite;
+        }
+
+        @keyframes spin {
+
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+
+        }
+
+        /* Text */
+
+        h1 {
+            color: #405D4F;
+            font-size: 29px;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            color: #89958C;
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        /* Progress Bar */
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            color: #789889;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #E8F1EA;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #527565;
+            border-radius: 20px;
+            transition: width 0.3s ease;
+        }
+
+        /* Processing Steps */
+
+        .steps {
+            text-align: left;
+            margin-top: 30px;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 17px;
+            color: #A0AAA2;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .step.active {
+            color: #527565;
+            font-weight: 600;
+        }
+
+        .step.completed {
+            color: #527565;
+        }
+
+        .step-icon {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: #E8F1EA;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+        }
+
+        .step.completed .step-icon {
+            background: #527565;
+            color: white;
+        }
+
+        .step.active .step-icon {
+            border: 2px solid #527565;
+            background: white;
+        }
+
+        .privacy-note {
+            background: #F2F7F2;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 25px;
+            color: #789889;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #89958C;
+            font-size: 13px;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 600px) {
+
+            .processing-card {
+                padding: 35px 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .loader {
+                width: 90px;
+                height: 90px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <nav>
+
+        <div class="logo">
+
+            <img src="Soft Spot Meditation Logo.png" alt="SOFT SPOT Logo">
+
+            <h2>SOFT SPOT</h2>
+
+        </div>
+
+    </nav>
+
+
+    <!-- Main Content -->
+
+    <main class="container">
+
+        <div class="processing-card">
+
+            <p class="tag">YOUR WELLNESS JOURNEY</p>
+
+
+            <!-- Loader -->
+
+            <div class="loader"></div>
+
+
+            <h1>Analyzing Your Responses</h1>
+
+            <p class="description" id="statusMessage">
+
+                Please wait while we process your assessment responses.
+                Your wellness journey is important to us.
+
+            </p>
+
+
+            <!-- Progress -->
+
+            <div class="progress-info">
+
+                <span>Processing Progress</span>
+
+                <span id="percentage">0%</span>
+
+            </div>
+
+
+            <div class="progress-bar">
+
+                <div class="progress-fill" id="progressFill"></div>
+
+            </div>
+
+
+            <!-- Processing Steps -->
+
+            <div class="steps">
+
+                <div class="step" id="step1">
+
+                    <span class="step-icon">1</span>
+
+                    <span>Receiving assessment responses</span>
+
+                </div>
+
+
+                <div class="step" id="step2">
+
+                    <span class="step-icon">2</span>
+
+                    <span>Reviewing response patterns</span>
+
+                </div>
+
+
+                <div class="step" id="step3">
+
+                    <span class="step-icon">3</span>
+
+                    <span>Preparing assessment summary</span>
+
+                </div>
+
+
+                <div class="step" id="step4">
+
+                    <span class="step-icon">4</span>
+
+                    <span>Getting your results ready</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Note -->
+
+            <div class="privacy-note">
+
+                🔒 Your comfort and privacy matter.
+                This is a frontend demonstration using simulated
+                processing, not a real AI or clinical diagnosis.
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        © 2026 SOFT SPOT. A Space for Calmness and Care.
+
+    </footer>
+
+
+    <!-- JavaScript -->
+
+    <script>
+
+        let progress = 0;
+
+        const progressFill = document.getElementById("progressFill");
+
+        const percentage = document.getElementById("percentage");
+
+        const statusMessage = document.getElementById("statusMessage");
+
+
+        const messages = [
+
+            "Receiving your assessment responses...",
+
+            "Reviewing your response patterns...",
+
+            "Preparing your assessment summary...",
+
+            "Getting your results ready..."
+
+        ];
+
+
+        function updateSteps(value) {
+
+            const steps = document.querySelectorAll(".step");
+
+            steps.forEach((step, index) => {
+
+                const threshold = (index + 1) * 25;
+
+                step.classList.remove("active", "completed");
+
+                if (value >= threshold) {
+
+                    step.classList.add("completed");
+
+                    step.querySelector(".step-icon").textContent = "✓";
+
+                }
+
+                else if (value >= index * 25) {
+
+                    step.classList.add("active");
+
+                    step.querySelector(".step-icon").textContent = index + 1;
+
+                }
+
+            });
+
+        }
+
+
+        const processing = setInterval(function() {
+
+            progress += 1;
+
+            progressFill.style.width = progress + "%";
+
+            percentage.textContent = progress + "%";
+
+
+            let messageIndex = Math.min(
+                Math.floor(progress / 25),
+                messages.length - 1
+            );
+
+            statusMessage.textContent = messages[messageIndex];
+
+            updateSteps(progress);
+
+
+            if (progress >= 100) {
+
+                clearInterval(processing);
+
+                statusMessage.textContent =
+                    "Your assessment summary is ready!";
+
+                setTimeout(function() {
+
+                    window.location.href = "assessment-summary.html";
+
+                }, 1200);
+
+            }
+
+        }, 80);
+
+    </script>
+
+</body>
+
+</html>

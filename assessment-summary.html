@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Summary | SOFT SPOT</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #FAFBF8;
+            color: #303B35;
+        }
+
+        /* NAVBAR */
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-section img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+
+        .logo-section h2 {
+            color: #527565;
+            letter-spacing: 1px;
+        }
+
+        .nav-label {
+            color: #527565;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            max-width: 950px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .heading h1 {
+            color: #527565;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .heading p {
+            color: #68766E;
+            line-height: 1.6;
+        }
+
+        /* SUMMARY CARD */
+
+        .welcome-card {
+            background: #E8F1EA;
+            padding: 30px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .welcome-card h2 {
+            color: #527565;
+            margin-bottom: 12px;
+        }
+
+        .welcome-card p {
+            line-height: 1.7;
+            color: #52645A;
+        }
+
+        /* SECTION CARDS */
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .card h2 {
+            color: #527565;
+            margin-bottom: 18px;
+            font-size: 21px;
+        }
+
+        .response-item {
+            background: #F4F8F4;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border-left: 4px solid #A8C3B0;
+        }
+
+        .response-item h3 {
+            font-size: 15px;
+            margin-bottom: 8px;
+            color: #303B35;
+        }
+
+        .response-item p {
+            color: #527565;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .empty-message {
+            color: #68766E;
+            line-height: 1.6;
+        }
+
+        /* SESSION DETAILS */
+
+        .session-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .detail-box {
+            background: #DCEEF2;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .detail-box h3 {
+            color: #527565;
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .detail-box p {
+            font-size: 14px;
+            color: #303B35;
+        }
+
+        /* NOTE */
+
+        .note {
+            background: #FFF8E8;
+            border-left: 4px solid #D9B96E;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            font-size: 14px;
+            color: #665A3E;
+        }
+
+        /* BUTTONS */
+
+        .button-area {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .primary-btn {
+            background: #527565;
+            color: white;
+        }
+
+        .primary-btn:hover {
+            background: #3F6050;
+        }
+
+        .secondary-btn {
+            background: #DCEEF2;
+            color: #527565;
+        }
+
+        .secondary-btn:hover {
+            background: #C7E2E8;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            background: #E8F1EA;
+            color: #527565;
+            font-size: 13px;
+            margin-top: 40px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 12px 5%;
+            }
+
+            .container {
+                margin: 25px auto;
+            }
+
+            .heading h1 {
+                font-size: 26px;
+            }
+
+            .session-details {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header>
+        <div class="logo-section">
+            <img src="Soft Spot Meditation Logo.png" alt="SOFT SPOT Logo">
+            <h2>SOFT SPOT</h2>
+        </div>
+
+        <div class="nav-label">
+            Assessment Summary
+        </div>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="container">
+
+        <div class="heading">
+            <h1>Your Assessment Summary</h1>
+            <p>
+                Take a moment to review your responses and reflect
+                on your emotional well-being.
+            </p>
+        </div>
+
+
+        <!-- WELCOME CARD -->
+
+        <section class="welcome-card">
+            <h2>Thank You for Sharing!</h2>
+
+            <p>
+                Completing this reflection is a positive step towards
+                understanding your thoughts and feelings.
+                Remember, taking care of your well-being matters.
+            </p>
+        </section>
+
+
+        <!-- RESPONSE SUMMARY -->
+
+        <section class="card">
+            <h2>Stress & Emotional Well-being Responses</h2>
+
+            <div id="responseContainer">
+                <p class="empty-message">
+                    Loading your assessment responses...
+                </p>
+            </div>
+        </section>
+
+
+        <!-- SESSION SUMMARY -->
+
+        <section class="card">
+            <h2>Session Overview</h2>
+
+            <div class="session-details">
+
+                <div class="detail-box">
+                    <h3>Assessment Type</h3>
+                    <p>Stress & Emotional Well-being</p>
+                </div>
+
+                <div class="detail-box">
+                    <h3>Session Status</h3>
+                    <p>Completed</p>
+                </div>
+
+                <div class="detail-box">
+                    <h3>Assessment Format</h3>
+                    <p>Self-reflection questionnaire</p>
+                </div>
+
+                <div class="detail-box">
+                    <h3>Result Type</h3>
+                    <p>Personal response summary</p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- SUPPORTIVE MESSAGE -->
+
+        <section class="card">
+            <h2>A Gentle Reminder</h2>
+
+            <p style="line-height: 1.8; color: #68766E;">
+                Everyone experiences different emotions and challenges.
+                There is no right or wrong way to feel.
+                Give yourself time to rest, explore activities you enjoy,
+                and connect with someone you trust when you need support.
+            </p>
+        </section>
+
+
+        <!-- IMPORTANT NOTE -->
+
+        <div class="note">
+            <strong>Important:</strong>
+            This page displays your submitted questionnaire responses.
+            It does not provide a medical assessment or diagnosis.
+            SOFT SPOT is currently a frontend demonstration and does not
+            perform real AI analysis.
+        </div>
+
+
+        <!-- BUTTONS -->
+
+        <div class="button-area">
+
+            <button class="secondary-btn"
+                    onclick="window.location.href='assessment-form.html'">
+                Review Assessment
+            </button>
+
+            <button class="primary-btn"
+                    onclick="window.location.href='support-recommendations.html'">
+                Continue to Support
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        © 2026 SOFT SPOT | A Space for Calmness and Care
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const responseContainer =
+            document.getElementById("responseContainer");
+
+        const savedResponses =
+            localStorage.getItem("assessmentResponses");
+
+        if (savedResponses) {
+
+            const responses = JSON.parse(savedResponses);
+
+            responseContainer.innerHTML = "";
+
+            const responseLabels = {
+                q1: "How often do you feel overwhelmed by daily responsibilities?",
+                q2: "Do you find it difficult to relax after a busy day?",
+                q3: "Do you feel that you have too many things to manage at once?",
+                q4: "How often do you feel emotionally balanced during the day?",
+                q5: "Are you comfortable talking to someone you trust about your feelings?",
+                q6: "Do you make time for activities that help you feel relaxed?",
+                q7: "What activities help you feel calm?",
+                q8: "Is there anything else you would like us to know?"
+            };
+
+            let hasResponses = false;
+
+            for (const key in responses) {
+
+                const value = responses[key];
+
+                if (value === null || value === undefined ||
+                    String(value).trim() === "") {
+                    continue;
+                }
+
+                hasResponses = true;
+
+                const item = document.createElement("div");
+                item.className = "response-item";
+
+                const question = document.createElement("h3");
+                question.textContent =
+                    responseLabels[key] || key;
+
+                const answer = document.createElement("p");
+                answer.textContent = value;
+
+                item.appendChild(question);
+                item.appendChild(answer);
+
+                responseContainer.appendChild(item);
+            }
+
+            if (!hasResponses) {
+                responseContainer.innerHTML =
+                    '<p class="empty-message">No responses were found.</p>';
+            }
+
+        } else {
+
+            responseContainer.innerHTML =
+                '<p class="empty-message">' +
+                'No saved assessment responses were found. ' +
+                'Please complete the assessment first.' +
+                '</p>';
+
+        }
+
+    </script>
+
+</body>
+</html>

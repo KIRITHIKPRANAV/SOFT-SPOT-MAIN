@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | SOFT SPOT</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --sage: #A8C3B0;
+            --deep-sage: #527565;
+            --light-blue: #DCEEF2;
+            --warm-white: #FAFBF8;
+            --pale-mint: #E8F1EA;
+            --dark: #303B35;
+            --grey: #68736D;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--warm-white);
+            color: var(--dark);
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+
+        header {
+            padding: 15px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+
+        .logo span {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--deep-sage);
+        }
+
+        .back-home {
+            color: var(--deep-sage);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* MAIN CONTAINER */
+
+        .main-container {
+            min-height: calc(100vh - 80px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 45px 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 1000px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(48,59,53,0.08);
+        }
+
+        /* LEFT SIDE */
+
+        .welcome-section {
+            background: linear-gradient(
+                145deg,
+                #A8C3B0,
+                #DCEEF2
+            );
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 45px 35px;
+            text-align: center;
+        }
+
+        .welcome-section img {
+            width: 180px;
+            height: 180px;
+            object-fit: contain;
+            margin-bottom: 20px;
+        }
+
+        .welcome-section h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            color: var(--deep-sage);
+            margin-bottom: 15px;
+        }
+
+        .welcome-section p {
+            color: #405F50;
+            font-size: 15px;
+            line-height: 1.8;
+            max-width: 330px;
+        }
+
+        .welcome-note {
+            margin-top: 30px;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--deep-sage);
+            font-size: 17px;
+        }
+
+        /* RIGHT SIDE */
+
+        .form-section {
+            padding: 45px 40px;
+        }
+
+        .form-heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .form-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .form-heading p {
+            color: var(--grey);
+            font-size: 14px;
+        }
+
+        /* TABS */
+
+        .tabs {
+            display: flex;
+            background: var(--pale-mint);
+            border-radius: 10px;
+            padding: 5px;
+            margin-bottom: 25px;
+        }
+
+        .tab {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 11px 5px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--grey);
+            cursor: pointer;
+        }
+
+        .tab.active {
+            background: var(--deep-sage);
+            color: white;
+        }
+
+        /* FORM */
+
+        .form-content {
+            display: none;
+        }
+
+        .form-content.active {
+            display: block;
+        }
+
+        .input-group {
+            margin-bottom: 17px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #D5DFD8;
+            border-radius: 9px;
+            outline: none;
+            font-family: inherit;
+            font-size: 14px;
+            background: #FCFDFC;
+        }
+
+        .input-group input:focus {
+            border-color: var(--deep-sage);
+            box-shadow: 0 0 0 3px rgba(82,117,101,0.1);
+        }
+
+        /* PASSWORD OPTIONS */
+
+        .password-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 5px 0 20px;
+            font-size: 12px;
+            gap: 8px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--grey);
+        }
+
+        .password-options a,
+        .switch-link {
+            color: var(--deep-sage);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* BUTTON */
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--deep-sage);
+            border: none;
+            color: white;
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #405F50;
+            transform: translateY(-2px);
+        }
+
+        .bottom-text {
+            text-align: center;
+            margin-top: 22px;
+            color: var(--grey);
+            font-size: 13px;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: var(--deep-sage);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .terms {
+            font-size: 12px;
+            color: var(--grey);
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .terms input {
+            margin-top: 3px;
+        }
+
+        /* MOBILE RESPONSIVENESS */
+
+        @media(max-width: 750px) {
+
+            .login-container {
+                max-width: 480px;
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-section {
+                padding: 25px 20px;
+            }
+
+            .welcome-section img {
+                width: 100px;
+                height: 100px;
+                margin-bottom: 10px;
+            }
+
+            .welcome-section h1 {
+                font-size: 27px;
+            }
+
+            .welcome-section p {
+                font-size: 13px;
+            }
+
+            .welcome-note {
+                margin-top: 12px;
+                font-size: 14px;
+            }
+
+            .form-section {
+                padding: 30px 25px;
+            }
+
+        }
+
+        @media(max-width: 400px) {
+
+            header {
+                padding: 12px 5%;
+            }
+
+            .logo span {
+                font-size: 21px;
+            }
+
+            .logo img {
+                width: 40px;
+                height: 40px;
+            }
+
+            .back-home {
+                font-size: 12px;
+            }
+
+            .form-section {
+                padding: 25px 18px;
+            }
+
+            .form-heading h2 {
+                font-size: 26px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <a href="index.html" class="logo">
+
+            <img src="Soft Spot Meditation Logo.png" alt="Soft Spot Meditation Logo">
+
+            <span>SOFT SPOT</span>
+
+        </a>
+
+        <a href="LANDING PAGE.html" class="back-home">
+            ← Back to Home
+        </a>
+
+    </header>
+
+
+    <!-- MAIN SECTION -->
+
+    <main class="main-container">
+
+        <div class="login-container">
+
+
+            <!-- LEFT WELCOME SECTION -->
+
+            <section class="welcome-section">
+
+                <img src="Soft Spot Meditation Logo.png" alt="Soft Spot Meditation Logo">
+
+                <h1>Welcome to Soft Spot</h1>
+
+                <p>
+                    A peaceful digital space where you can
+                    express your feelings, reflect on your
+                    emotional well-being and explore support.
+                </p>
+
+                <div class="welcome-note">
+                    Take a breath. Take your time.
+                </div>
+
+            </section>
+
+
+            <!-- RIGHT FORM SECTION -->
+
+            <section class="form-section">
+
+
+                <div class="form-heading">
+
+                    <h2 id="heading">Welcome Back!</h2>
+
+                    <p id="description">
+                        Sign in to continue your journey.
+                    </p>
+
+                </div>
+
+
+                <!-- TABS -->
+
+                <div class="tabs" id="tabs">
+
+                    <button class="tab active"
+                    onclick="showForm('login')">
+                        Login
+                    </button>
+
+                    <button class="tab"
+                    onclick="showForm('signup')">
+                        Sign Up
+                    </button>
+
+                </div>
+
+
+                <!-- LOGIN FORM -->
+
+                <div class="form-content active" id="login">
+
+                    <form onsubmit="demoSubmit(event, 'login')">
+
+                        <div class="input-group">
+
+                            <label>Email Address</label>
+
+                            <input type="email"
+                            placeholder="Enter your email"
+                            required>
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label>Password</label>
+
+                            <input type="password"
+                            placeholder="Enter your password"
+                            required>
+
+                        </div>
+
+
+                        <div class="password-options">
+
+                            <label class="remember">
+
+                                <input type="checkbox">
+
+                                Remember me
+
+                            </label>
+
+                            <a onclick="showForm('forgot')">
+                                Forgot Password?
+                            </a>
+
+                        </div>
+
+
+                        <button type="submit" class="submit-btn">
+                            Login
+                        </button>
+
+                    </form>
+
+
+                    <p class="bottom-text">
+
+                        Don't have an account?
+
+                        <a class="switch-link"
+                        onclick="showForm('signup')">
+                            Create Account
+                        </a>
+
+                    </p>
+
+                </div>
+
+
+                <!-- SIGN UP FORM -->
+
+                <div class="form-content" id="signup">
+
+                    <form onsubmit="demoSubmit(event, 'signup')">
+
+                        <div class="input-group">
+
+                            <label>Full Name</label>
+
+                            <input type="text"
+                            placeholder="Enter your full name"
+                            required>
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label>Email Address</label>
+
+                            <input type="email"
+                            placeholder="Enter your email"
+                            required>
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label>Create Password</label>
+
+                            <input type="password"
+                            minlength="8"
+                            placeholder="Create a password"
+                            required>
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label>Confirm Password</label>
+
+                            <input type="password"
+                            minlength="8"
+                            placeholder="Confirm your password"
+                            required>
+
+                        </div>
+
+
+                        <label class="terms">
+
+                            <input type="checkbox" required>
+
+                            <span>
+                                I agree to the Terms and Conditions
+                                and Privacy Policy.
+                            </span>
+
+                        </label>
+
+
+                        <button type="submit" class="submit-btn">
+                            Create Account
+                        </button>
+
+                    </form>
+
+
+                    <p class="bottom-text">
+
+                        Already have an account?
+
+                        <a class="switch-link"
+                        onclick="showForm('login')">
+                            Login
+                        </a>
+
+                    </p>
+
+                </div>
+
+
+                <!-- FORGOT PASSWORD FORM -->
+
+                <div class="form-content" id="forgot">
+
+                    <form onsubmit="demoSubmit(event, 'forgot')">
+
+                        <div class="input-group">
+
+                            <label>Email Address</label>
+
+                            <input type="email"
+                            placeholder="Enter your registered email"
+                            required>
+
+                        </div>
+
+
+                        <p style="
+                            color: #68736D;
+                            font-size: 13px;
+                            margin-bottom: 22px;
+                            line-height: 1.7;
+                        ">
+
+                            Enter your email address to receive
+                            password recovery instructions.
+
+                        </p>
+
+
+                        <button type="submit" class="submit-btn">
+
+                            Send Reset Instructions
+
+                        </button>
+
+                    </form>
+
+
+                    <a class="back-link"
+                    onclick="showForm('login')">
+
+                        ← Back to Login
+
+                    </a>
+
+                </div>
+
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function showForm(formName) {
+
+            document.querySelectorAll(".form-content")
+            .forEach(form => {
+                form.classList.remove("active");
+            });
+
+            document.querySelectorAll(".tab")
+            .forEach(tab => {
+                tab.classList.remove("active");
+            });
+
+            document.getElementById(formName)
+            .classList.add("active");
+
+            const heading = document.getElementById("heading");
+            const description = document.getElementById("description");
+            const tabs = document.getElementById("tabs");
+
+            if (formName === "login") {
+
+                heading.textContent = "Welcome Back!";
+
+                description.textContent =
+                "Sign in to continue your journey.";
+
+                tabs.style.display = "flex";
+
+                document.querySelectorAll(".tab")[0]
+                .classList.add("active");
+
+            }
+
+            else if (formName === "signup") {
+
+                heading.textContent = "Create Your Account";
+
+                description.textContent =
+                "Join SOFT SPOT and get started.";
+
+                tabs.style.display = "flex";
+
+                document.querySelectorAll(".tab")[1]
+                .classList.add("active");
+
+            }
+
+            else {
+
+                heading.textContent = "Forgot Password?";
+
+                description.textContent =
+                "Let's help you recover your account.";
+
+                tabs.style.display = "none";
+
+            }
+
+        }
+
+
+        function demoSubmit(event, formName) {
+
+            event.preventDefault();
+
+            if (formName === "signup") {
+
+                const form = event.target;
+
+                const passwords = form.querySelectorAll(
+                    'input[type="password"]'
+                );
+
+                if (passwords[0].value !== passwords[1].value) {
+
+                    alert("Passwords do not match. Please try again.");
+
+                    return;
+
+                }
+
+                alert(
+                    "Demo only: Account creation is not connected."
+                );
+
+            }
+
+            else if (formName === "login") {
+
+                alert(
+                    "Demo only: Login authentication is not connected."
+                );
+
+            }
+
+            else {
+
+                alert(
+                    "Demo only: Password recovery is not connected."
+                );
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

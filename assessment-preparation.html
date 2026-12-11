@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Assessment Preparation | SOFT SPOT</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #FAFBF8;
+            color: #303B35;
+        }
+
+        /* Navigation Bar */
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 7%;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        .logo h2 {
+            color: #527565;
+            letter-spacing: 2px;
+            font-size: 24px;
+        }
+
+        .nav-text {
+            color: #789889;
+            font-size: 14px;
+        }
+
+        /* Main Container */
+
+        .container {
+            max-width: 900px;
+            width: 90%;
+            margin: 45px auto;
+        }
+
+        .welcome {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .welcome .tag {
+            color: #789889;
+            letter-spacing: 2px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .welcome h1 {
+            color: #405D4F;
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .welcome p {
+            color: #78877E;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        /* Cards */
+
+        .card {
+            background: white;
+            border: 1px solid #E1EAE3;
+            border-radius: 16px;
+            padding: 27px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .card h2 {
+            color: #527565;
+            font-size: 21px;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #78877E;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        /* Information Items */
+
+        .info-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .info-list li {
+            padding: 10px 0;
+            color: #64766B;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .info-list li::before {
+            content: "✓";
+            color: #527565;
+            font-weight: bold;
+            margin-right: 12px;
+        }
+
+        /* Consent Section */
+
+        .consent {
+            background: #E8F1EA;
+            border-radius: 14px;
+            padding: 22px;
+            margin-top: 25px;
+        }
+
+        .consent label {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            color: #405D4F;
+            line-height: 1.7;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .consent input {
+            margin-top: 5px;
+            width: 17px;
+            height: 17px;
+            accent-color: #527565;
+            flex-shrink: 0;
+        }
+
+        /* Button */
+
+        .button-area {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .start-btn {
+            background: #527565;
+            color: white;
+            border: none;
+            padding: 15px 45px;
+            font-size: 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .start-btn:hover:not(:disabled) {
+            background: #405D4F;
+            transform: translateY(-2px);
+        }
+
+        .start-btn:disabled {
+            background: #A8C3B0;
+            cursor: not-allowed;
+        }
+
+        .button-note {
+            color: #89958C;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        /* Footer */
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #89958C;
+            font-size: 13px;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 600px) {
+
+            .welcome h1 {
+                font-size: 27px;
+            }
+
+            .container {
+                margin: 30px auto;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .nav-text {
+                display: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <nav>
+
+        <div class="logo">
+
+            <img src="Soft Spot Meditation Logo.png" alt="SOFT SPOT Logo">
+
+            <h2>SOFT SPOT</h2>
+
+        </div>
+
+        <div class="nav-text">
+            Your Space for Calmness & Care
+        </div>
+
+    </nav>
+
+
+    <!-- Main Content -->
+
+    <main class="container">
+
+        <!-- Welcome -->
+
+        <section class="welcome">
+
+            <p class="tag">YOUR WELLNESS JOURNEY</p>
+
+            <h1>Let's Get You Started</h1>
+
+            <p>
+                Before beginning your assessment, take a moment
+                to understand the process and how your information
+                will be handled.
+            </p>
+
+        </section>
+
+
+        <!-- Assessment Introduction -->
+
+        <section class="card">
+
+            <h2>🌿 About the Assessment</h2>
+
+            <p>
+                SOFT SPOT provides a structured self-assessment
+                experience to help you reflect on your emotional
+                well-being and stress-related experiences.
+
+                You will answer a series of questions based on
+                your experiences and feelings.
+            </p>
+
+        </section>
+
+
+        <!-- Instructions -->
+
+        <section class="card">
+
+            <h2>📋 Before You Begin</h2>
+
+            <p>
+                Please read these instructions before starting
+                your assessment.
+            </p>
+
+            <ul class="info-list">
+
+                <li>Choose a quiet and comfortable place.</li>
+
+                <li>Read each question carefully.</li>
+
+                <li>Answer honestly based on your experiences.</li>
+
+                <li>Take your time. There is no need to rush.</li>
+
+                <li>You may stop the assessment if you feel uncomfortable.</li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- Privacy -->
+
+        <section class="card">
+
+            <h2>🔒 Privacy & Confidentiality</h2>
+
+            <p>
+                Your comfort and privacy matter to us.
+
+                This demonstration website uses simulated
+                assessment functionality. Do not enter sensitive
+                personal information.
+
+                Your responses should be handled according to
+                the privacy policy of the actual platform.
+            </p>
+
+        </section>
+
+
+        <!-- Consent -->
+
+        <section class="consent">
+
+            <label>
+
+                <input type="checkbox" id="consentCheckbox">
+
+                <span>
+                    I have read and understood the assessment
+                    instructions and privacy information.
+                    I voluntarily agree to continue with this
+                    self-assessment demonstration.
+                </span>
+
+            </label>
+
+        </section>
+
+
+        <!-- Start Button -->
+
+        <div class="button-area">
+
+            <button
+                class="start-btn"
+                id="startBtn"
+                disabled
+                onclick="startAssessment()">
+
+                Start Assessment →
+
+            </button>
+
+            <p class="button-note">
+                Please provide your consent to continue.
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        © 2026 SOFT SPOT. A Space for Calmness and Care.
+
+    </footer>
+
+
+    <!-- JavaScript -->
+
+    <script>
+
+        const checkbox = document.getElementById("consentCheckbox");
+
+        const startBtn = document.getElementById("startBtn");
+
+
+        // Enable button after consent
+
+        checkbox.addEventListener("change", function() {
+
+            startBtn.disabled = !this.checked;
+
+        });
+
+
+        // Navigate to assessment form
+
+        function startAssessment() {
+
+            if (!checkbox.checked) {
+
+                alert("Please provide your consent first.");
+
+                return;
+
+            }
+
+            localStorage.setItem("assessmentConsent", "true");
+
+            window.location.href = "assessment-form.html";
+
+        }
+
+    </script>
+
+</body>
+
+</html>

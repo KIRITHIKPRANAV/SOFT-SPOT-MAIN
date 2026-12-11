@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Human Support Request | SOFT SPOT</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #FAFBF8;
+            color: #303B35;
+        }
+
+        /* NAVBAR */
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-section img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+
+        .logo-section h2 {
+            color: #527565;
+            letter-spacing: 1px;
+        }
+
+        .nav-label {
+            color: #527565;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            color: #527565;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .heading p {
+            color: #68766E;
+            line-height: 1.7;
+        }
+
+        /* INTRO CARD */
+
+        .intro-card {
+            background: #E8F1EA;
+            padding: 25px;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .intro-card h2 {
+            color: #527565;
+            margin-bottom: 10px;
+        }
+
+        .intro-card p {
+            line-height: 1.7;
+            color: #52645A;
+        }
+
+        /* FORM CARD */
+
+        .form-card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+        }
+
+        .form-card h2 {
+            color: #527565;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 9px;
+            color: #303B35;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #CEDBD1;
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+            background: #FAFBF8;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #527565;
+            box-shadow: 0 0 4px rgba(82,117,101,0.2);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .radio-option input {
+            width: auto;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #68766E;
+        }
+
+        .checkbox-group input {
+            width: auto;
+            margin-top: 4px;
+        }
+
+        /* BUTTON */
+
+        .button-area {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        button {
+            padding: 14px 35px;
+            border: none;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn {
+            background: #527565;
+            color: white;
+        }
+
+        .submit-btn:hover {
+            background: #3F6050;
+        }
+
+        /* MESSAGE */
+
+        .success-message {
+            display: none;
+            background: #E8F1EA;
+            padding: 25px;
+            margin-top: 25px;
+            border-radius: 14px;
+            text-align: center;
+            color: #527565;
+            line-height: 1.7;
+        }
+
+        .note {
+            background: #FFF8E8;
+            border-left: 4px solid #D9B96E;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 25px;
+            color: #665A3E;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            background: #E8F1EA;
+            color: #527565;
+            font-size: 13px;
+            margin-top: 40px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 12px 5%;
+            }
+
+            .heading h1 {
+                font-size: 26px;
+            }
+
+            .form-card {
+                padding: 20px;
+            }
+
+            .radio-group {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header>
+        <div class="logo-section">
+            <img src="Soft Spot Meditation Logo.png" alt="SOFT SPOT Logo">
+            <h2>SOFT SPOT</h2>
+        </div>
+
+        <div class="nav-label">
+            Human Support
+        </div>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="container">
+
+        <div class="heading">
+            <h1>Human Support Request</h1>
+            <p>
+                Sometimes talking to another person can make a
+                difference. Let us know what kind of support you need.
+            </p>
+        </div>
+
+
+        <!-- INTRODUCTION -->
+
+        <section class="intro-card">
+            <h2>You Are Not Alone</h2>
+
+            <p>
+                Reaching out for support is a positive step.
+                You can use this form to express your support needs
+                and preferences.
+            </p>
+        </section>
+
+
+        <!-- SUPPORT FORM -->
+
+        <section class="form-card">
+
+            <h2>Support Request Form</h2>
+
+            <form id="supportForm">
+
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your name"
+                        required
+                        minlength="2"
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="email">Email Address (Optional)</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email address"
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="supportType">Type of Support Needed</label>
+
+                    <select id="supportType" required>
+                        <option value="">Select support type</option>
+                        <option>Emotional Support</option>
+                        <option>Stress Management Guidance</option>
+                        <option>Academic Stress Support</option>
+                        <option>General Guidance</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Preferred Support Method</label>
+
+                    <div class="radio-group">
+
+                        <label class="radio-option">
+                            <input type="radio" name="method"
+                                   value="Email" required>
+                            Email
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="radio" name="method"
+                                   value="Phone">
+                            Phone
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="radio" name="method"
+                                   value="In-person">
+                            In-person
+                        </label>
+
+                    </div>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="description">
+                        Briefly Describe Your Support Needs
+                    </label>
+
+                    <textarea
+                        id="description"
+                        placeholder="Share only what you feel comfortable sharing..."
+                        required
+                        minlength="5"
+                    ></textarea>
+                </div>
+
+
+                <div class="form-group">
+                    <label class="checkbox-group">
+                        <input type="checkbox" id="consent" required>
+
+                        <span>
+                            I understand that this is a frontend
+                            demonstration. My information will not
+                            be sent to a real support professional.
+                        </span>
+                    </label>
+                </div>
+
+
+                <div class="button-area">
+                    <button type="submit" class="submit-btn">
+                        Submit Support Request
+                    </button>
+                </div>
+
+            </form>
+
+
+            <!-- SUCCESS MESSAGE -->
+
+            <div class="success-message" id="successMessage">
+
+                <h2>Request Submitted Successfully!</h2>
+
+                <p>
+                    Your support request has been recorded in this
+                    browser demonstration.
+                </p>
+
+                <p>
+                    No real person has been contacted.
+                </p>
+
+                <br>
+
+                <button class="submit-btn"
+                        onclick="window.location.href='LANDING PAGE.html'">
+                    Return to Home
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- IMPORTANT NOTE -->
+
+        <div class="note">
+            <strong>Privacy Notice:</strong>
+            This is a frontend-only demonstration. The information
+            entered is stored locally in your browser and is not
+            transmitted to a support team. Avoid entering sensitive
+            personal information.
+            <br><br>
+            If you need help now, please speak with a trusted adult,
+            family member, teacher, or qualified professional.
+        </div>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        © 2026 SOFT SPOT | A Space for Calmness and Care
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const supportForm =
+            document.getElementById("supportForm");
+
+        supportForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const supportRequest = {
+
+                name: document.getElementById("name").value,
+
+                email: document.getElementById("email").value,
+
+                supportType:
+                    document.getElementById("supportType").value,
+
+                method:
+                    document.querySelector(
+                        'input[name="method"]:checked'
+                    ).value,
+
+                description:
+                    document.getElementById("description").value,
+
+                submittedAt: new Date().toLocaleString()
+
+            };
+
+            // Save request in browser storage
+
+            let requests = JSON.parse(
+                localStorage.getItem("supportRequests") || "[]"
+            );
+
+            requests.push(supportRequest);
+
+            localStorage.setItem(
+                "supportRequests",
+                JSON.stringify(requests)
+            );
+
+            // Display success message
+
+            supportForm.style.display = "none";
+
+            document.getElementById("successMessage")
+                .style.display = "block";
+
+        });
+
+    </script>
+
+</body>
+</html>

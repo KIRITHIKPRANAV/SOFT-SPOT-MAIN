@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Soft Spot | A Safe Space for You</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+    <style>
+
+        /* GENERAL STYLING */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: #FAFBF8;
+            color: #303B35;
+            line-height: 1.6;
+        }
+
+        :root {
+            --sage: #A8C3B0;
+            --deep-sage: #527565;
+            --light-blue: #DCEEF2;
+            --warm-white: #FAFBF8;
+            --pale-mint: #E8F1EA;
+            --dark: #303B35;
+        }
+
+        /* NAVIGATION BAR */
+
+        header {
+            width: 100%;
+            background: rgba(250, 251, 248, 0.96);
+            padding: 15px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 12px rgba(48, 59, 53, 0.06);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo img {
+            width: 52px;
+            height: 52px;
+            object-fit: contain;
+        }
+
+        .logo span {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 700;
+            color: var(--deep-sage);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--deep-sage);
+        }
+
+        .nav-links .login-btn {
+            border: 1px solid var(--deep-sage);
+            padding: 9px 20px;
+            border-radius: 25px;
+        }
+
+        .nav-links .start-btn {
+            background: var(--deep-sage);
+            color: white;
+            padding: 11px 23px;
+            border-radius: 25px;
+        }
+
+        .menu-btn {
+            display: none;
+            border: none;
+            background: none;
+            font-size: 27px;
+            color: var(--deep-sage);
+            cursor: pointer;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 590px;
+            padding: 75px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            background: linear-gradient(
+                120deg,
+                #FAFBF8 55%,
+                #E8F1EA 100%
+            );
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--pale-mint);
+            color: var(--deep-sage);
+            padding: 8px 17px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(38px, 5vw, 62px);
+            line-height: 1.2;
+            color: var(--dark);
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: var(--deep-sage);
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #68736D;
+            max-width: 490px;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .primary-btn {
+            display: inline-block;
+            background: var(--deep-sage);
+            color: white;
+            text-decoration: none;
+            padding: 14px 27px;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .primary-btn:hover {
+            background: #405F50;
+            transform: translateY(-2px);
+        }
+
+        .secondary-btn {
+            display: inline-block;
+            border: 1px solid var(--deep-sage);
+            color: var(--deep-sage);
+            text-decoration: none;
+            padding: 13px 25px;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        /* HERO IMAGE */
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 430px;
+            border-radius: 30px;
+            object-fit: contain;
+        }
+
+        /* INTRODUCTION */
+
+        .intro {
+            padding: 75px 8%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            max-width: 650px;
+            margin: auto;
+            color: #68736D;
+            font-size: 15px;
+        }
+
+        /* FEATURE CARDS */
+
+        .features {
+            padding: 30px 8% 80px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(48, 59, 53, 0.05);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            color: var(--deep-sage);
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: #68736D;
+        }
+
+        /* HOW IT WORKS */
+
+        .how-it-works {
+            background: var(--light-blue);
+            padding: 75px 8%;
+            text-align: center;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .step {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 30px 20px;
+            border-radius: 18px;
+        }
+
+        .step-number {
+            width: 42px;
+            height: 42px;
+            background: var(--deep-sage);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            font-weight: 700;
+        }
+
+        .step h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .step p {
+            color: #68736D;
+            font-size: 14px;
+        }
+
+        /* FINAL CTA */
+
+        .final-cta {
+            padding: 75px 8%;
+            text-align: center;
+        }
+
+        .final-cta p {
+            color: #68736D;
+            margin: 15px auto 25px;
+            max-width: 600px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #E8F1EA;
+            padding: 35px 8%;
+            text-align: center;
+        }
+
+        footer h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--deep-sage);
+            margin-bottom: 8px;
+        }
+
+        footer p {
+            color: #68736D;
+            font-size: 13px;
+        }
+
+        .footer-links {
+            margin: 15px 0;
+        }
+
+        .footer-links a {
+            color: var(--deep-sage);
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 900px) {
+
+            header {
+                padding: 14px 5%;
+            }
+
+            .hero {
+                padding: 60px 6%;
+                gap: 25px;
+            }
+
+            .features,
+            .steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: var(--warm-white);
+                padding: 25px;
+                flex-direction: column;
+                gap: 20px;
+                box-shadow: 0 8px 15px rgba(0,0,0,0.08);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 55px 6%;
+            }
+
+            .hero-content {
+                width: 100%;
+            }
+
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-image img {
+                max-width: 300px;
+            }
+
+            .section-title {
+                font-size: 29px;
+            }
+
+            .features,
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .intro,
+            .how-it-works,
+            .final-cta {
+                padding: 55px 6%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header>
+
+        <a href="#" class="logo">
+            <img src="Soft Spot Meditation Logo.png" alt="Soft Spot Lotus Logo">
+            <span>SOFT SPOT</span>
+        </a>
+
+        <button class="menu-btn" id="menuBtn"
+        aria-label="Open navigation menu" aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+
+            <a href="#home">Home</a>
+
+            <a href="#about">About</a>
+
+            <a href="#how">How It Works</a>
+
+            <a href="#support">Support</a>
+
+            <a href="login.html" class="login-btn">Login</a>
+
+            <a href="assessment-preparation.html" class="start-btn">
+                Get Started
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span class="tag">
+                🌿 Your Space for Care and Support
+            </span>
+
+            <h1>
+                A Safe Space to
+                <span>Pause, Reflect & Feel Supported.</span>
+            </h1>
+
+            <p>
+                Welcome to Soft Spot. A supportive digital space
+                designed to help you express how you feel,
+                understand your emotional well-being and explore
+                suitable support options.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="assessment-preparation.html" class="primary-btn">
+                    Start Assessment →
+                </a>
+
+                <a href="#about" class="secondary-btn">
+                    Learn More
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-image">
+
+            <img src="Soft Spot Meditation Logo.png" alt="Soft Spot Meditation Logo">
+
+        </div>
+
+    </section>
+
+
+    <!-- INTRODUCTION SECTION -->
+
+    <section class="intro" id="about">
+
+        <h2 class="section-title">
+            A Little Space Just for You
+        </h2>
+
+        <p class="section-description">
+            Everyone deserves to be heard and supported.
+            Soft Spot provides a simple and welcoming way
+            to share your feelings and explore support options
+            at your own pace.
+        </p>
+
+    </section>
+
+
+    <!-- FEATURES SECTION -->
+
+    <section class="features">
+
+        <div class="feature-card">
+
+            <div class="feature-icon">🌱</div>
+
+            <h3>A Gentle Experience</h3>
+
+            <p>
+                A simple and comfortable interface designed
+                to make your experience easier.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">💚</div>
+
+            <h3>Understand Your Feelings</h3>
+
+            <p>
+                Express your feelings through a guided
+                preliminary assessment.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">🤝</div>
+
+            <h3>Explore Support</h3>
+
+            <p>
+                Discover suitable support options and
+                information about trained human assistance.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+
+    <section class="how-it-works" id="how">
+
+        <h2 class="section-title">
+            How Soft Spot Works
+        </h2>
+
+        <p class="section-description">
+            A simple three-step experience.
+        </p>
+
+
+        <div class="steps">
+
+            <div class="step">
+
+                <div class="step-number">1</div>
+
+                <h3>Share</h3>
+
+                <p>
+                    Read the privacy information and
+                    voluntarily answer the questions.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">2</div>
+
+                <h3>Understand</h3>
+
+                <p>
+                    Explore a preliminary assessment
+                    summary based on your responses.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">3</div>
+
+                <h3>Find Support</h3>
+
+                <p>
+                    Explore relevant support information
+                    and human assistance options.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FINAL CALL TO ACTION -->
+
+    <section class="final-cta" id="support">
+
+        <h2 class="section-title">
+            Your Well-being Matters
+        </h2>
+
+        <p>
+            Take your time. You are in control of your experience.
+            Explore the assessment whenever you feel ready.
+        </p>
+
+        <a href="assessment-preparation.html" class="primary-btn">
+            Begin Your Journey →
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>SOFT SPOT 🌿</h2>
+
+        <p>
+            A Safe Space to Pause, Reflect & Feel Supported.
+        </p>
+
+        <div class="footer-links">
+
+            <a href="#home">Home</a>
+
+            <a href="#about">About</a>
+
+            <a href="#how">How It Works</a>
+
+            <a href="#support">Support</a>
+
+        </div>
+
+        <p>
+            © 2026 SOFT SPOT. All Rights Reserved.
+        </p>
+
+        <p>
+            This platform provides preliminary indicators
+            and is not a medical diagnosis.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", function () {
+
+            navLinks.classList.toggle("active");
+
+            const isOpen = navLinks.classList.contains("active");
+
+            menuBtn.setAttribute("aria-expanded", isOpen);
+
+            menuBtn.textContent = isOpen ? "✕" : "☰";
+
+        });
+
+        // Close mobile menu after clicking a link
+
+        document.querySelectorAll(".nav-links a").forEach(link => {
+
+            link.addEventListener("click", function () {
+
+                navLinks.classList.remove("active");
+
+                menuBtn.textContent = "☰";
+
+                menuBtn.setAttribute("aria-expanded", "false");
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>

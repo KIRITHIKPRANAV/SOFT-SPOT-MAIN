@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Assessment Form | SOFT SPOT</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #FAFBF8;
+            color: #303B35;
+        }
+
+        /* Navbar */
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 7%;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        .logo h2 {
+            color: #527565;
+            letter-spacing: 2px;
+            font-size: 24px;
+        }
+
+        .nav-text {
+            color: #789889;
+            font-size: 14px;
+        }
+
+        /* Main Container */
+
+        .container {
+            width: 90%;
+            max-width: 850px;
+            margin: 40px auto;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .heading .tag {
+            color: #789889;
+            font-size: 13px;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .heading h1 {
+            color: #405D4F;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .heading p {
+            color: #78877E;
+            line-height: 1.7;
+        }
+
+        /* Progress */
+
+        .progress-section {
+            margin-bottom: 30px;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            color: #789889;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 9px;
+            background: #E1EAE3;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 33.33%;
+            background: #527565;
+            transition: 0.3s;
+        }
+
+        /* Form Sections */
+
+        .form-section {
+            display: none;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        .section-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid #E1EAE3;
+            margin-bottom: 22px;
+        }
+
+        .section-card h2 {
+            color: #527565;
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .section-description {
+            color: #89958C;
+            font-size: 14px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        /* Questions */
+
+        .question {
+            margin-bottom: 27px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid #EDF1ED;
+        }
+
+        .question:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .question h3 {
+            color: #405D4F;
+            font-size: 16px;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .options label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #F7F9F6;
+            padding: 12px 15px;
+            border-radius: 9px;
+            color: #64766B;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: 0.2s;
+        }
+
+        .options label:hover {
+            background: #E8F1EA;
+            border-color: #A8C3B0;
+        }
+
+        .options input {
+            accent-color: #527565;
+            width: 17px;
+            height: 17px;
+        }
+
+        /* Additional Information */
+
+        textarea {
+            width: 100%;
+            min-height: 130px;
+            padding: 15px;
+            border: 1px solid #DCE7DE;
+            border-radius: 10px;
+            resize: vertical;
+            outline: none;
+            font-size: 14px;
+            color: #405D4F;
+            background: #FAFBF8;
+        }
+
+        textarea:focus {
+            border-color: #527565;
+        }
+
+        .optional {
+            color: #89958C;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        /* Navigation Buttons */
+
+        .button-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 25px;
+        }
+
+        .btn {
+            padding: 13px 30px;
+            border-radius: 30px;
+            border: none;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .previous-btn {
+            background: #E8F1EA;
+            color: #527565;
+        }
+
+        .next-btn,
+        .submit-btn {
+            background: #527565;
+            color: white;
+        }
+
+        .btn:hover {
+            opacity: 0.85;
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Footer */
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #89958C;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+
+            .heading h1 {
+                font-size: 26px;
+            }
+
+            .section-card {
+                padding: 20px;
+            }
+
+            .nav-text {
+                display: none;
+            }
+
+            .button-area {
+                gap: 10px;
+            }
+
+            .btn {
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <nav>
+
+        <div class="logo">
+
+            <img src="Soft Spot Meditation Logo.png" alt="SOFT SPOT Logo">
+
+            <h2>SOFT SPOT</h2>
+
+        </div>
+
+        <div class="nav-text">
+            Your Space for Calmness & Care
+        </div>
+
+    </nav>
+
+
+    <!-- Main Content -->
+
+    <main class="container">
+
+        <section class="heading">
+
+            <p class="tag">YOUR WELLNESS JOURNEY</p>
+
+            <h1>Self-Assessment</h1>
+
+            <p>
+                Take your time and answer the questions
+                based on your personal experiences.
+            </p>
+
+        </section>
+
+
+        <!-- Progress Bar -->
+
+        <div class="progress-section">
+
+            <div class="progress-text">
+
+                <span id="sectionName">Section 1 of 3</span>
+
+                <span id="progressPercent">33%</span>
+
+            </div>
+
+            <div class="progress-bar">
+
+                <div class="progress-fill" id="progressFill"></div>
+
+            </div>
+
+        </div>
+
+
+        <form id="assessmentForm">
+
+
+            <!-- SECTION 1 -->
+
+            <section class="form-section active">
+
+                <div class="section-card">
+
+                    <h2>🌿 Stress Assessment</h2>
+
+                    <p class="section-description">
+                        These questions help you reflect on
+                        your everyday stress experiences.
+                    </p>
+
+
+                    <div class="question">
+
+                        <h3>1. How often do you feel overwhelmed by your daily responsibilities?</h3>
+
+                        <div class="options">
+
+                            <label><input type="radio" name="q1" value="Rarely" required> Rarely</label>
+
+                            <label><input type="radio" name="q1" value="Sometimes"> Sometimes</label>
+
+                            <label><input type="radio" name="q1" value="Often"> Often</label>
+
+                            <label><input type="radio" name="q1" value="Very often"> Very often</label>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="question">
+
+                        <h3>2. How often do you find it difficult to relax after a busy day?</h3>
+
+                        <div class="options">
+
+                            <label><input type="radio" name="q2" value="Rarely" required> Rarely</label>
+
+                            <label><input type="radio" name="q2" value="Sometimes"> Sometimes</label>
+
+                            <label><input type="radio" name="q2" value="Often"> Often</label>
+
+                            <label><input type="radio" name="q2" value="Very often"> Very often</label>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="question">
+
+                        <h3>3. How often do you feel that you have too many things to manage at once?</h3>
+
+                        <div class="options">
+
+                            <label><input type="radio" name="q3" value="Rarely" required> Rarely</label>
+
+                            <label><input type="radio" name="q3" value="Sometimes"> Sometimes</label>
+
+                            <label><input type="radio" name="q3" value="Often"> Often</label>
+
+                            <label><input type="radio" name="q3" value="Very often"> Very often</label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SECTION 2 -->
+
+            <section class="form-section">
+
+                <div class="section-card">
+
+                    <h2>💚 Emotional Well-being</h2>
+
+                    <p class="section-description">
+                        Reflect on your general emotional
+                        experiences and feelings.
+                    </p>
+
+
+                    <div class="question">
+
+                        <h3>4. How often do you feel emotionally balanced during your day?</h3>
+
+                        <div class="options">
+
+                            <label><input type="radio" name="q4" value="Rarely" required> Rarely</label>
+
+                            <label><input type="radio" name="q4" value="Sometimes"> Sometimes</label>
+
+                            <label><input type="radio" name="q4" value="Often"> Often</label>
+
+                            <label><input type="radio" name="q4" value="Very often"> Very often</label>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="question">
+
+                        <h3>5. How often do you feel comfortable talking to someone you trust about your feelings?</h3>
+
+                        <div class="options">
+
+                            <label><input type="radio" name="q5" value="Rarely" required> Rarely</label>
+
+                            <label><input type="radio" name="q5" value="Sometimes"> Sometimes</label>
+
+                            <label><input type="radio" name="q5" value="Often"> Often</label>
+
+                            <label><input type="radio" name="q5" value="Very often"> Very often</label>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="question">
+
+                        <h3>6. How often do you make time for activities that help you feel relaxed?</h3>
+
+                        <div class="options">
+
+                            <label><input type="radio" name="q6" value="Rarely" required> Rarely</label>
+
+                            <label><input type="radio" name="q6" value="Sometimes"> Sometimes</label>
+
+                            <label><input type="radio" name="q6" value="Often"> Often</label>
+
+                            <label><input type="radio" name="q6" value="Very often"> Very often</label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SECTION 3 -->
+
+            <section class="form-section">
+
+                <div class="section-card">
+
+                    <h2>📝 Additional Information</h2>
+
+                    <p class="section-description">
+                        You can share anything else that you
+                        would like to mention. This section is optional.
+                    </p>
+
+
+                    <div class="question">
+
+                        <h3>7. What activities generally help you feel calm and comfortable?</h3>
+
+                        <textarea
+                            name="additionalInfo"
+                            placeholder="You can write your thoughts here..."></textarea>
+
+                        <p class="optional">Optional response</p>
+
+                    </div>
+
+
+                    <div class="question">
+
+                        <h3>8. Is there anything else you would like us to know?</h3>
+
+                        <textarea
+                            name="extraInfo"
+                            placeholder="Share anything you feel comfortable mentioning..."></textarea>
+
+                        <p class="optional">Optional response</p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Buttons -->
+
+            <div class="button-area">
+
+                <button type="button"
+                        class="btn previous-btn"
+                        id="previousBtn"
+                        onclick="changeSection(-1)"
+                        disabled>
+
+                    ← Previous
+
+                </button>
+
+
+                <button type="button"
+                        class="btn next-btn"
+                        id="nextBtn"
+                        onclick="changeSection(1)">
+
+                    Next →
+
+                </button>
+
+
+                <button type="submit"
+                        class="btn submit-btn"
+                        id="submitBtn"
+                        style="display:none">
+
+                    Submit Assessment
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        © 2026 SOFT SPOT. A Space for Calmness and Care.
+
+    </footer>
+
+
+    <!-- JavaScript -->
+
+    <script>
+
+        const sections = document.querySelectorAll(".form-section");
+
+        const previousBtn = document.getElementById("previousBtn");
+
+        const nextBtn = document.getElementById("nextBtn");
+
+        const submitBtn = document.getElementById("submitBtn");
+
+        const progressFill = document.getElementById("progressFill");
+
+        const progressPercent = document.getElementById("progressPercent");
+
+        const sectionName = document.getElementById("sectionName");
+
+        const form = document.getElementById("assessmentForm");
+
+        let currentSection = 0;
+
+
+        function updatePage() {
+
+            sections.forEach((section, index) => {
+
+                section.classList.toggle(
+                    "active",
+                    index === currentSection
+                );
+
+            });
+
+            previousBtn.disabled = currentSection === 0;
+
+            nextBtn.style.display =
+                currentSection === sections.length - 1
+                ? "none"
+                : "block";
+
+            submitBtn.style.display =
+                currentSection === sections.length - 1
+                ? "block"
+                : "none";
+
+
+            const progress = ((currentSection + 1) / sections.length) * 100;
+
+            progressFill.style.width = progress + "%";
+
+            progressPercent.textContent = Math.round(progress) + "%";
+
+            sectionName.textContent =
+                "Section " + (currentSection + 1) + " of " + sections.length;
+
+        }
+
+
+        function validateSection() {
+
+            const inputs = sections[currentSection].querySelectorAll(
+                'input[type="radio"][required]'
+            );
+
+            const groups = [...new Set(
+                Array.from(inputs).map(input => input.name)
+            )];
+
+            for (let group of groups) {
+
+                const checked = sections[currentSection].querySelector(
+                    'input[name="' + group + '"]:checked'
+                );
+
+                if (!checked) {
+
+                    alert("Please answer all the questions before continuing.");
+
+                    return false;
+
+                }
+
+            }
+
+            return true;
+
+        }
+
+
+        function changeSection(direction) {
+
+            if (direction === 1 && !validateSection()) {
+
+                return;
+
+            }
+
+            currentSection += direction;
+
+            updatePage();
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            if (!validateSection()) {
+
+                return;
+
+            }
+
+            const formData = new FormData(form);
+
+            const responses = {};
+
+            for (let [key, value] of formData.entries()) {
+
+                responses[key] = value;
+
+            }
+
+            localStorage.setItem(
+                "assessmentResponses",
+                JSON.stringify(responses)
+            );
+
+            window.location.href = "ai-processing.html";
+
+        });
+
+
+        updatePage();
+
+    </script>
+
+</body>
+
+</html>

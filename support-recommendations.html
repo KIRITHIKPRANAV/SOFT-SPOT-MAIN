@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Recommendations | SOFT SPOT</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #FAFBF8;
+            color: #303B35;
+        }
+
+        /* NAVBAR */
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-section img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+
+        .logo-section h2 {
+            color: #527565;
+            letter-spacing: 1px;
+        }
+
+        .nav-label {
+            color: #527565;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* MAIN */
+
+        .container {
+            max-width: 1050px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .heading h1 {
+            color: #527565;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .heading p {
+            color: #68766E;
+            line-height: 1.7;
+        }
+
+        /* INTRO CARD */
+
+        .intro-card {
+            background: #E8F1EA;
+            padding: 30px;
+            border-radius: 18px;
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .intro-card h2 {
+            color: #527565;
+            margin-bottom: 12px;
+        }
+
+        .intro-card p {
+            line-height: 1.7;
+            color: #52645A;
+        }
+
+        /* RECOMMENDATION GRID */
+
+        .section-title {
+            color: #527565;
+            margin-bottom: 20px;
+            font-size: 23px;
+        }
+
+        .recommendation-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .recommendation-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            border-top: 4px solid #A8C3B0;
+        }
+
+        .recommendation-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .recommendation-card h3 {
+            color: #527565;
+            margin-bottom: 12px;
+            font-size: 19px;
+        }
+
+        .recommendation-card p {
+            color: #68766E;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        /* DAILY WELLNESS */
+
+        .wellness-card {
+            background: #DCEEF2;
+            padding: 28px;
+            border-radius: 16px;
+            margin-top: 35px;
+        }
+
+        .wellness-card h2 {
+            color: #527565;
+            margin-bottom: 15px;
+        }
+
+        .wellness-card ul {
+            padding-left: 22px;
+            line-height: 2;
+            color: #52645A;
+        }
+
+        /* SUPPORT MESSAGE */
+
+        .support-card {
+            background: white;
+            padding: 28px;
+            border-radius: 16px;
+            margin-top: 25px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .support-card h2 {
+            color: #527565;
+            margin-bottom: 12px;
+        }
+
+        .support-card p {
+            color: #68766E;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        /* NOTE */
+
+        .note {
+            background: #FFF8E8;
+            border-left: 4px solid #D9B96E;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 25px;
+            color: #665A3E;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* BUTTONS */
+
+        .button-area {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 35px 0;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .primary-btn {
+            background: #527565;
+            color: white;
+        }
+
+        .primary-btn:hover {
+            background: #3F6050;
+        }
+
+        .secondary-btn {
+            background: #DCEEF2;
+            color: #527565;
+        }
+
+        .secondary-btn:hover {
+            background: #C7E2E8;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            background: #E8F1EA;
+            color: #527565;
+            font-size: 13px;
+        }
+
+        @media(max-width: 650px) {
+            header {
+                padding: 12px 5%;
+            }
+
+            .container {
+                margin: 25px auto;
+            }
+
+            .heading h1 {
+                font-size: 26px;
+            }
+
+            .recommendation-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header>
+        <div class="logo-section">
+            <img src="Soft Spot Meditation Logo.png" alt="SOFT SPOT Logo">
+            <h2>SOFT SPOT</h2>
+        </div>
+
+        <div class="nav-label">
+            Support & Wellness
+        </div>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="container">
+
+        <div class="heading">
+            <h1>Your Personal Support Space</h1>
+            <p>
+                Small positive activities can help create a calmer
+                and more balanced daily routine.
+            </p>
+        </div>
+
+
+        <!-- INTRODUCTION -->
+
+        <section class="intro-card">
+            <h2>Take Care of Yourself!</h2>
+
+            <p>
+                Your emotional well-being is important.
+                Explore these simple activities and choose the ones
+                that feel comfortable and helpful to you.
+                Remember that you do not have to do everything at once.
+            </p>
+        </section>
+
+
+        <!-- RECOMMENDATIONS -->
+
+        <h2 class="section-title">Well-being Recommendations</h2>
+
+        <section class="recommendation-grid">
+
+            <div class="recommendation-card">
+                <div class="icon">🧘</div>
+                <h3>Mindful Breathing</h3>
+                <p>
+                    Take a comfortable moment to breathe slowly.
+                    Pay attention to your breathing and allow yourself
+                    to relax without rushing.
+                </p>
+            </div>
+
+            <div class="recommendation-card">
+                <div class="icon">🎵</div>
+                <h3>Listen to Music</h3>
+                <p>
+                    Listen to music that makes you feel peaceful.
+                    Choose songs that help you feel comfortable
+                    and refreshed.
+                </p>
+            </div>
+
+            <div class="recommendation-card">
+                <div class="icon">🚶</div>
+                <h3>Take a Short Walk</h3>
+                <p>
+                    Spend some time walking in a safe and comfortable
+                    environment. Notice the surroundings and enjoy
+                    a change of atmosphere.
+                </p>
+            </div>
+
+            <div class="recommendation-card">
+                <div class="icon">📖</div>
+                <h3>Journaling</h3>
+                <p>
+                    Write down your thoughts, feelings, or daily
+                    experiences. Writing can help you understand
+                    what is on your mind.
+                </p>
+            </div>
+
+            <div class="recommendation-card">
+                <div class="icon">🌳</div>
+                <h3>Spend Time in Nature</h3>
+                <p>
+                    Spend some time outdoors when possible.
+                    Enjoy fresh air, greenery, and a peaceful
+                    environment.
+                </p>
+            </div>
+
+            <div class="recommendation-card">
+                <div class="icon">💬</div>
+                <h3>Talk to Someone</h3>
+                <p>
+                    Share your thoughts with a trusted friend,
+                    family member, teacher, or counsellor.
+                    You do not have to manage every challenge alone.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- DAILY WELLNESS -->
+
+        <section class="wellness-card">
+
+            <h2>Simple Daily Wellness Habits</h2>
+
+            <ul>
+                <li>Maintain a regular sleep routine.</li>
+                <li>Take short breaks between activities.</li>
+                <li>Stay connected with people you trust.</li>
+                <li>Make time for hobbies and enjoyable activities.</li>
+                <li>Drink enough water and eat regular meals.</li>
+                <li>Be kind and patient with yourself.</li>
+            </ul>
+
+        </section>
+
+
+        <!-- HUMAN SUPPORT -->
+
+        <section class="support-card">
+
+            <h2>Would You Like Additional Support?</h2>
+
+            <p>
+                If you would like to speak with someone,
+                you can explore the human support request section.
+                A trusted adult or qualified professional can
+                help you work through difficult feelings.
+            </p>
+
+            <button class="primary-btn"
+                    onclick="window.location.href='human-support.html'">
+                Request Human Support
+            </button>
+
+        </section>
+
+
+        <!-- IMPORTANT NOTE -->
+
+        <div class="note">
+            <strong>Remember:</strong>
+            These are general well-being suggestions, not medical
+            treatment or a replacement for professional guidance.
+            Choose activities that feel safe and comfortable for you.
+        </div>
+
+
+        <!-- NAVIGATION BUTTONS -->
+
+        <div class="button-area">
+
+            <button class="secondary-btn"
+                    onclick="window.location.href='assessment-summary.html'">
+                Back to Summary
+            </button>
+
+            <button class="primary-btn"
+                    onclick="window.location.href='human-support.html'">
+                Continue
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        © 2026 SOFT SPOT | A Space for Calmness and Care
+    </footer>
+
+</body>
+</html>
